@@ -151,9 +151,9 @@ void ConsoleUI::redraw() {
         rest.push_back(G + " " + debug_ + R);
 
     // ---- banner variants, widest/tallest first ----
-    // 1) stacked: Made by / SHIZ / <> / Maintained / LOW
+    // 1) stacked: Made / SHIZ / <> / Maintained / LOW
     std::vector<std::string> stacked;
-    stacked.push_back(G + "  Made by" + R);
+    stacked.push_back(G + "  Made" + R);
     for (int i = 0; i < 6; ++i) stacked.push_back(fg256(kShizGrad[i]) + "  " + kShizArt[i] + R);
     stacked.push_back(G + "  discord - " + C + kUrlShiz + R);
     stacked.push_back(G + "  " + rep("\xE2\x94\x80", 22) + " " + R + "<>" + G + " " + rep("\xE2\x94\x80", 22) + R);
@@ -164,7 +164,7 @@ void ConsoleUI::redraw() {
 
     // 2) side by side: shorter, needs a wide window
     std::vector<std::string> side;
-    side.push_back(padTo(G + "  Made by" + R, 2 + kArtW + 6) + G + "Maintained" + R);
+    side.push_back(padTo(G + "  Made" + R, 2 + kArtW + 6) + G + "Maintained" + R);
     for (int i = 0; i < 6; ++i) {
         std::string left  = fg256(kShizGrad[i]) + "  " + kShizArt[i] + R;
         std::string mid   = (i == 2) ? "  <>  " : "      ";
