@@ -27,3 +27,11 @@ endif()
 
 target_compile_definitions(Shiz-Turnbinds PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
 target_link_libraries(Shiz-Turnbinds PRIVATE nlohmann_json::nlohmann_json winmm user32 gdi32)
+
+# Ship the default settings alongside the executable for every build configuration.
+add_custom_command(TARGET Shiz-Turnbinds POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/settings.json"
+        "$<TARGET_FILE_DIR:Shiz-Turnbinds>/settings.json"
+    COMMENT "Copying settings.json to build output"
+    VERBATIM)
